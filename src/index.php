@@ -1,5 +1,5 @@
 <?php
-echo "<h1>Test de la Stack Docker Compose</h1>";
+echo "<h1>Test de la Stack Docker Compose Par Jean Remy LAMAH</h1>";
 
 // 1. Test PHP
 echo "<p>PHP fonctionne (Version " . phpversion() . ")</p>";

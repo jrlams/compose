@@ -59,6 +59,7 @@ La capture d'écran ci-dessous confirme que :
 2. Le module PHP est capable de se connecter avec succès à la base de données MySQL via le réseau interne de Docker.
 
 ![Succès de la connexion](./images/image.png)
+
 ---
 
 ## 5. Commandes utiles
