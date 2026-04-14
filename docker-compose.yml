@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Service Base de données
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: company
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # Service PHP (utilisant notre Dockerfile personnalisé)
+  php:
+    build: ./php
+    container_name: php-fpm
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+
+  # Service Serveur Web Apache
+  apache:
+    image: httpd:latest
+    container_name: apache-server
+    ports:
+      - "80:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./apache/my-vhost.conf:/usr/local/apache2/conf/extra/httpd-vhosts.conf
+    # On modifie la config principale pour inclure notre vhost et les modules proxy
+    command: >
+      bash -c "echo 'Include conf/extra/httpd-vhosts.conf' >> /usr/local/apache2/conf/httpd.conf &&
+               sed -i 's/#LoadModule proxy_module/LoadModule proxy_module/' /usr/local/apache2/conf/httpd.conf &&
+               sed -i 's/#LoadModule proxy_fcgi_module/LoadModule proxy_fcgi_module/' /usr/local/apache2/conf/httpd.conf &&
+               httpd-foreground"
+    depends_on:
+      - php
+
+volumes:
+  db_data:
